@@ -19,7 +19,7 @@ export default function App() {
   const [movies, setMovies] = useState([]);
   const [watched, setWatched] = useState(function () {
     let storedMovies = JSON.parse(localStorage.getItem("wachedMovies"));
-    return storedMovies;
+    return storedMovies || [];
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");

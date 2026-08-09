@@ -12,7 +12,7 @@ export default function MoviesDetials({
   const [movie, setMovie] = useState({});
 
   const isWached = watched.map((movie) => movie.imdbID).includes(slectedId);
-  const userRatingOfWachedMovie = watched.find(
+  const userRatingOfWachedMovie = watched?.find(
     (movie) => movie.imdbID === slectedId,
   )?.userRating;
 
@@ -60,7 +60,7 @@ export default function MoviesDetials({
     function () {
       async function fetchMoviById() {
         const res = await fetch(
-          `http://www.omdbapi.com/?apikey=${API_KEY}&i=${slectedId}`,
+          `https://www.omdbapi.com/?apikey=${API_KEY}&i=${slectedId}`,
         );
         const data = await res.json();
         setMovie(data);
